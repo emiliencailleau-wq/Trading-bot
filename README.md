@@ -11,3 +11,17 @@ Bot de trading trend following pour Interactive Brokers (IBKR), en Python.
 pip install -r requirements.txt
 python run_backtest.py
 ```
+
+## Lancer le bot (compte papier IBKR)
+
+1. Installer [IB Gateway](https://www.interactivebrokers.ie/fr/trading/ib-api.php), se connecter avec le compte **papier**, et activer l'API (port 4002, « Read-Only API » décoché).
+2. `pip install -r requirements.txt`
+3. Simulation (aucun ordre) : `python -m bot.live`
+4. Ordres sur le compte papier : `python -m bot.live --execute`
+
+Le bot refuse de passer des ordres sur un compte réel sans `--live`.
+À lancer une fois par mois (fin de mois). Journal : `logs/bot.log`.
+
+**Coupe-circuit** : à -25 % du capital de départ, le bot crée `PAUSE` et `ALERTE.txt` et ne passe plus d'ordre. Il ne vend rien. Supprimer `PAUSE` pour le relancer.
+
+Tests : `python -m pytest tests`

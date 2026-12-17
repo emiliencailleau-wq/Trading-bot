@@ -3,3 +3,4 @@ numpy
 requests
 matplotlib
 tabulate
+ib_async>=2.0
