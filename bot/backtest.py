@@ -16,7 +16,8 @@ class Result:
 
 def run(prices: pd.DataFrame, weights: pd.DataFrame, capital: float, fee_rate: float = 0.0005,
         fee_min: float = 1.25, max_loss: float = 0.25, min_trade: float = 0.0,
-        whole_shares: bool = False, single_line: bool = False) -> Result:
+        whole_shares: bool = False, single_line: bool = False,
+        min_trade_frac: float = 0.0) -> Result:
     """single_line : on ne passe d'ordre que si l'actif choisi change (stratégie 1 ligne)."""
     prices = prices.loc[weights.index[0]:]
     shares = pd.Series(0.0, index=prices.columns)
@@ -43,7 +44,7 @@ def run(prices: pd.DataFrame, weights: pd.DataFrame, capital: float, fee_rate: f
             # ventes d'abord, puis achats
             for a in sorted(delta.index, key=lambda a: delta[a]):
                 amt = delta[a]
-                if abs(amt) < max(min_trade, 1e-9):
+                if abs(amt) < max(min_trade, min_trade_frac * value, 1e-9):
                     continue
                 n = amt / px[a]
                 if whole_shares:

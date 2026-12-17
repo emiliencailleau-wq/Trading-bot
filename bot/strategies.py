@@ -7,18 +7,26 @@ def month_ends(prices: pd.DataFrame) -> pd.DatetimeIndex:
     return prices.groupby(prices.index.to_period("M")).tail(1).index
 
 
-def dual_momentum(prices: pd.DataFrame, risky: list[str], cash: str, lookback: int = 252) -> pd.DataFrame:
+def dual_momentum(prices: pd.DataFrame, risky: list[str], cash: str, lookback: int | list[int] = 252,
+                  buffer: float = 0.0) -> pd.DataFrame:
     """Petit capital : 1 seule ligne. On prend l'actif risqué au meilleur momentum
     s'il bat le monétaire, sinon on reste au monétaire."""
-    rets = prices.pct_change(lookback)
+    lbs = [lookback] if isinstance(lookback, int) else lookback
+    rets = sum(prices.pct_change(lb) for lb in lbs) / len(lbs)  # moyenne de plusieurs horizons
     w = pd.DataFrame(0.0, index=month_ends(prices), columns=prices.columns)
+    prev = cash
     for d in w.index:
         r = rets.loc[d]
         if r[risky].isna().any():
             w.loc[d, cash] = 1.0
             continue
         best = r[risky].idxmax()
-        w.loc[d, best if r[best] > r[cash] else cash] = 1.0
+        pick = best if r[best] > r[cash] else cash
+        # buffer : on ne change de ligne que si la nouvelle bat l'actuelle d'au moins `buffer`
+        if pick != prev and r[pick] - r[prev] < buffer:
+            pick = prev
+        w.loc[d, pick] = 1.0
+        prev = pick
     return w
 
 

@@ -1,0 +1,1 @@
+Scripts de recherche (lancer depuis ce dossier) : `robustness.py` (paramètres, date de départ, capital), `long_history.py` (S&P 500 1994-2026), `eur_compare.py` (variantes 1 ligne en ETF UCITS). Résultats CSV dans `results/`.

@@ -1,0 +1,9 @@
+strat,capital,cagr,maxdd,sharpe,ordres_an,frais,frais_pct_an,dd_2020,dd_2022
+Dual momentum 12m (actuel),200,7.62,-28.4,0.58,3.6,71.2,2.23,-14.4,-12.1
+Dual momentum 12m (actuel),1000,9.28,-28.0,0.65,3.6,76.6,0.48,-13.8,-12.5
+World + filtre SMA 10 mois,200,6.74,-18.8,0.63,3.1,61.2,1.92,-18.5,-13.1
+World + filtre SMA 10 mois,1000,7.92,-18.5,0.7,3.1,63.4,0.4,-18.5,-13.0
+"World + SMA 10 mois, sinon or si tendance",200,8.52,-19.9,0.68,3.4,68.8,2.15,-19.9,-13.6
+"World + SMA 10 mois, sinon or si tendance",1000,9.82,-19.8,0.74,3.4,82.3,0.52,-19.8,-13.3
+Acheter-garder World,200,11.53,-33.3,0.79,0.1,1.2,0.04,-33.3,-16.6
+Acheter-garder World,1000,11.66,-33.5,0.79,0.1,1.2,0.01,-33.5,-16.7
