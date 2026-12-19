@@ -25,3 +25,15 @@ Le bot refuse de passer des ordres sur un compte réel sans `--live`.
 **Coupe-circuit** : à -25 % du capital de départ, le bot crée `PAUSE` et `ALERTE.txt` et ne passe plus d'ordre. Il ne vend rien. Supprimer `PAUSE` pour le relancer.
 
 Tests : `python -m pytest tests`
+
+## Bot crypto BTC/USDC (V1, en test)
+
+Trend following long-only sur BTC/USDC en 4h (EMA 20/50/200, RSI, ADX, SL/TP en ATR, risque 1 %/trade).
+
+- `crypto/strategy.py` : indicateurs et signaux, calculés sur bougies clôturées
+- `crypto/backtest.py` : moteur de backtest (frais maker/taker, slippage, SL/TP, cooldown)
+- `crypto/data.py` : bougies horaires Yahoo (2 ans) ou CSV ccxt
+- `crypto/fetch_ccxt.py` : télécharge un long historique (Binance, sans clé API)
+- `run_crypto_backtest.py` : lance le backtest 4h et 1h, écrit `reports/crypto/`
+
+Résultats : [reports/crypto/backtest.md](reports/crypto/backtest.md)

@@ -4,3 +4,6 @@ requests
 matplotlib
 tabulate
 ib_async>=2.0
+pydantic>=2
+ccxt
+pytest
