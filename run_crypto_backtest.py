@@ -4,6 +4,7 @@
     python run_crypto_backtest.py --refresh  # retélécharge les bougies
 """
 import argparse
+from itertools import product
 from pathlib import Path
 
 import matplotlib
@@ -27,26 +28,26 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     raw = load_csv(args.csv) if args.csv else load_1h(refresh=args.refresh)
 
-    scenarios = {
-        "frais spec (0,10/0,26 % + 0,05 % slip)": RiskConfig(),
-        "frais élevés (0,25/0,40 % + 0,10 % slip)": RiskConfig(maker_fee=0.0025, taker_fee=0.0040, slippage=0.0010),
-        "sans frais (référence)": RiskConfig(maker_fee=0, taker_fee=0, slippage=0),
+    fees = {
+        "frais spec": RiskConfig(),
+        "frais élevés": RiskConfig(maker_fee=0.0025, taker_fee=0.0040, slippage=0.0010),
+    }
+    strategies = {
+        "V1 (TP 4 ATR)": StrategyConfig(),
+        "V1.1 (stop suiveur 3 ATR)": StrategyConfig(tp_atr=None, trail_atr=3.0),
     }
     rows, curves = [], {}
+    start_4h = resample(raw, "4h").index[201]
     for tf in ("4h", "1h"):
         df = resample(raw, tf)
-        # même période de trading pour 1h et 4h : on démarre quand l'EMA 200 en 4h est chaude
-        start = resample(raw, "4h").index[200]
-        start = df.index[df.index.searchsorted(start)]
-        for name, risk in scenarios.items():
-            res = run(df, StrategyConfig(), risk, start=start)
-            s = stats(res, df, BARS_PER_YEAR[tf])
-            rows.append({"timeframe": tf, "scénario": name, **s})
-            if name.startswith("frais spec"):
-                curves[tf] = res.equity
-                pd.DataFrame([t.__dict__ for t in res.trades]).to_csv(OUT / f"trades_{tf}.csv", index=False)
-                if getattr(res, "open_trade", None) is not None:
-                    print(f"[{tf}] position encore ouverte :", res.open_trade)
+        start = df.index[df.index.searchsorted(start_4h)]  # même période en 1h et en 4h
+        for (sname, strat), (fname, risk) in product(strategies.items(), fees.items()):
+            res = run(df, strat, risk, start=start)
+            rows.append({"timeframe": tf, "stratégie": sname, "frais": fname, **stats(res, df, BARS_PER_YEAR[tf])})
+            if fname == "frais spec" and tf == "4h":
+                curves[sname] = res.equity
+                tag = "v1" if sname.startswith("V1 (") else "v1_1"
+                pd.DataFrame([t.__dict__ for t in res.trades]).to_csv(OUT / f"trades_{tf}_{tag}.csv", index=False)
 
     table = pd.DataFrame(rows)
     table.to_csv(OUT / "resultats.csv", index=False)
@@ -54,12 +55,13 @@ def main() -> None:
         print(table.T)
 
     fig, ax = plt.subplots(figsize=(11, 5))
-    for tf, eq in curves.items():
-        ax.plot(eq.index, eq.values, label=f"Stratégie V1 {tf}")
-    bh = raw["close"].loc[curves["4h"].index[0]:]
+    for name, eq in curves.items():
+        ax.plot(eq.index, eq.values, label=f"{name}, 4h")
+    bh = raw["close"].loc[next(iter(curves.values())).index[0]:]
     ax.plot(bh.index, 500 * bh / bh.iloc[0], label="Buy & hold BTC", alpha=0.5, color="grey")
-    ax.set_ylabel("Capital (USDC)")
-    ax.set_title("BTC/USDC – trend following V1, capital 500, risque 1 %/trade")
+    ax.set_yscale("log")
+    ax.set_ylabel("Capital (USDC, échelle log)")
+    ax.set_title("BTC – trend following 4h, capital 500, risque 1 %/trade (Binance 2017-2026)")
     ax.grid(alpha=0.3)
     ax.legend()
     fig.tight_layout()

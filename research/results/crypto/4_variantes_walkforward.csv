@@ -1,0 +1,21 @@
+période,config,perf_annuelle_%,pire_baisse_%,sharpe,nb_trades,taux_gain_%,profit_factor,R_moyen,temps_investi_%
+BTC 2017-2026,V1 (spec),0.96,-8.62,0.34,38,44.74,1.38,0.24,4.24
+BTC 2017-2021 (calage),V1 (spec),1.77,-4.87,0.55,21,47.62,1.65,0.37,5.19
+BTC 2022-2026 (hors échantillon),V1 (spec),0.27,-6.31,0.11,17,41.18,1.12,0.09,3.43
+ETH 2017-2026 (autre marché),V1 (spec),-0.15,-11.51,-0.04,40,35.0,0.95,-0.03,3.17
+BTC 2017-2026,"V1 sans objectif, sortie tendance",10.11,-17.28,1.03,38,36.84,4.05,2.56,12.82
+BTC 2017-2021 (calage),"V1 sans objectif, sortie tendance",19.97,-11.39,1.46,21,47.62,7.2,4.02,18.14
+BTC 2022-2026 (hors échantillon),"V1 sans objectif, sortie tendance",2.3,-8.96,0.42,17,23.53,1.92,0.76,8.24
+ETH 2017-2026 (autre marché),"V1 sans objectif, sortie tendance",3.48,-18.02,0.47,40,27.5,1.95,0.91,9.37
+BTC 2017-2026,"V1 + stop suiveur 3 ATR, sans objectif",6.2,-9.46,1.05,38,42.11,3.76,1.56,5.71
+BTC 2017-2021 (calage),"V1 + stop suiveur 3 ATR, sans objectif",10.7,-6.68,1.46,21,47.62,5.44,2.18,7.77
+BTC 2022-2026 (hors échantillon),"V1 + stop suiveur 3 ATR, sans objectif",2.48,-5.45,0.56,17,35.29,2.36,0.79,3.93
+ETH 2017-2026 (autre marché),"V1 + stop suiveur 3 ATR, sans objectif",3.07,-11.66,0.67,40,40.0,1.98,0.75,5.04
+BTC 2017-2026,"entrée état EMA20>EMA50, SL 2 / TP 4",-0.78,-31.27,-0.05,363,36.36,0.97,-0.01,34.64
+BTC 2017-2021 (calage),"entrée état EMA20>EMA50, SL 2 / TP 4",4.63,-17.52,0.57,182,40.66,1.18,0.12,36.1
+BTC 2022-2026 (hors échantillon),"entrée état EMA20>EMA50, SL 2 / TP 4",-5.19,-23.63,-0.6,181,32.04,0.8,-0.14,33.37
+ETH 2017-2026 (autre marché),"entrée état EMA20>EMA50, SL 2 / TP 4",1.6,-24.47,0.23,355,38.31,1.06,0.05,32.9
+BTC 2017-2026,entrée état + stop suiveur 3 ATR,11.31,-22.37,0.98,294,31.29,1.5,0.38,36.52
+BTC 2017-2021 (calage),entrée état + stop suiveur 3 ATR,18.05,-16.76,1.4,145,33.79,1.86,0.53,39.34
+BTC 2022-2026 (hors échantillon),entrée état + stop suiveur 3 ATR,5.83,-16.86,0.58,149,28.86,1.3,0.24,34.08
+ETH 2017-2026 (autre marché),entrée état + stop suiveur 3 ATR,7.69,-19.2,0.73,298,33.89,1.35,0.26,33.77

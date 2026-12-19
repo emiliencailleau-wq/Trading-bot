@@ -39,6 +39,7 @@ class Trade:
     exit_time: pd.Timestamp | None = None
     exit_price: float | None = None
     reason: str = ""
+    initial_stop: float = 0.0
     fees: float = 0.0
     pnl: float = 0.0
     r_multiple: float = 0.0
@@ -79,7 +80,7 @@ def run(df: pd.DataFrame, strat: StrategyConfig | None = None, risk: RiskConfig 
         pos.exit_time, pos.exit_price, pos.reason = idx[i], price, reason
         pos.fees += fee
         pos.pnl = gross - fee - pos.qty * pos.entry_price - (pos.fees - fee)
-        risk_cash = pos.qty * (pos.entry_price - pos.stop)
+        risk_cash = pos.qty * (pos.entry_price - pos.initial_stop)
         pos.r_multiple = pos.pnl / risk_cash if risk_cash > 0 else 0.0
         trades.append(pos)
         qty, pos = 0.0, None
@@ -92,7 +93,7 @@ def run(df: pd.DataFrame, strat: StrategyConfig | None = None, risk: RiskConfig 
         if pending_entry and pos is None:
             fill = o[i] * (1 + risk.slippage)
             stop = fill - strat.sl_atr * atr_[i - 1]
-            target = fill + strat.tp_atr * atr_[i - 1]
+            target = fill + strat.tp_atr * atr_[i - 1] if strat.tp_atr else np.inf
             if stop > 0 and fill > stop:
                 q_risk = cash * risk.risk_per_trade / (fill - stop)
                 q_cap = risk.max_cash_fraction * cash / fill
@@ -100,7 +101,7 @@ def run(df: pd.DataFrame, strat: StrategyConfig | None = None, risk: RiskConfig 
                 fee = q * fill * risk.taker_fee
                 cash -= q * fill + fee
                 qty = q
-                pos = Trade(idx[i], fill, q, stop, target, fees=fee)
+                pos = Trade(idx[i], fill, q, stop, target, initial_stop=stop, fees=fee)
         pending_entry = False
 
         # 2) SL / TP pendant la bougie
@@ -115,6 +116,8 @@ def run(df: pd.DataFrame, strat: StrategyConfig | None = None, risk: RiskConfig 
                 close_pos(i, max(pos.target, o[i]), risk.maker_fee, "objectif")
 
         # 3) décisions à la clôture
+        if pos is not None and strat.trail_atr:
+            pos.stop = max(pos.stop, c[i] - strat.trail_atr * atr_[i])
         if pos is not None and texit[i]:
             pending_exit = True
         elif pos is None and sig[i] and i >= allow_from:

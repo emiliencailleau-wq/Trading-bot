@@ -6,4 +6,6 @@ tabulate
 ib_async>=2.0
 pydantic>=2
 ccxt
+python-dotenv
+python-telegram-bot>=21
 pytest

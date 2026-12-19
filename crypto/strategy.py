@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import numpy as np
 import pandas as pd
+from typing import Literal
+
 from pydantic import BaseModel
 
 
@@ -21,8 +23,10 @@ class StrategyConfig(BaseModel):
     adx_min: float = 20.0
     rsi_max: float = 70.0
     sl_atr: float = 2.0
-    tp_atr: float = 4.0
+    tp_atr: float | None = 4.0      # None = pas d'objectif, on laisse courir
+    trail_atr: float | None = None  # stop suiveur : plus haut des clôtures - k * ATR
     cooldown_bars: int = 2
+    entry_mode: Literal["cross", "state"] = "cross"  # state = EMA rapide > lente, sans exiger un croisement frais
 
 
 def _rma(s: pd.Series, n: int) -> pd.Series:
@@ -71,8 +75,9 @@ def indicators(df: pd.DataFrame, cfg: StrategyConfig) -> pd.DataFrame:
     out["atr"] = atr(df, cfg.atr_len)
     prev_fast, prev_slow = out["ema_fast"].shift(), out["ema_slow"].shift()
     cross_up = (prev_fast <= prev_slow) & (out["ema_fast"] > out["ema_slow"])
+    trigger = cross_up if cfg.entry_mode == "cross" else (out["ema_fast"] > out["ema_slow"])
     out["entry_signal"] = (
-        cross_up
+        trigger
         & (out["close"] > out["ema_trend"])
         & (out["adx"] > cfg.adx_min)
         & (out["rsi"] < cfg.rsi_max)

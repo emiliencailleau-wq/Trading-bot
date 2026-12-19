@@ -6,3 +6,4 @@ state.json
 PAUSE
 ALERTE.txt
 logs/
+.env
