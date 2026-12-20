@@ -145,6 +145,9 @@ class Engine:
         ts = int(d.index[-1].value // 10**6)
         if ts <= self.store.get("last_candle_ms", 0):
             return
+        log.info("bougie %s close %.2f | EMA20 %.0f EMA50 %.0f EMA200 %.0f | ADX %.1f RSI %.1f ATR %.0f | signal d'achat : %s",
+                 d.index[-1].strftime("%d/%m %Hh"), row["close"], row["ema_fast"], row["ema_slow"], row["ema_trend"],
+                 row["adx"], row["rsi"], row["atr"], "OUI" if row["entry_signal"] else "non")
         t = self.store.open_trade()
         if t and row["trend_exit"]:
             self._sell_now(t, "tendance")
