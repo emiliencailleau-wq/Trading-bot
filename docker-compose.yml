@@ -11,3 +11,18 @@ services:
     logging:
       driver: json-file
       options: {max-size: "10m", max-file: "3"}
+
+  # Salle de marché à 4 agents (docs/GUIDE_SALLE_DE_MARCHE.md) : docker compose up -d desk
+  desk:
+    build: .
+    container_name: trading-desk
+    restart: unless-stopped
+    env_file: .env.desk
+    environment:
+      DB_PATH: /app/data/desk.sqlite
+    command: ["python", "-m", "desk"]
+    volumes:
+      - ./data:/app/data
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}

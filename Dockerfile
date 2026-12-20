@@ -2,9 +2,10 @@ FROM python:3.12-slim
 
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 WORKDIR /app
-COPY requirements-crypto.txt .
-RUN pip install --no-cache-dir -r requirements-crypto.txt
+COPY requirements-crypto.txt requirements-desk.txt ./
+RUN pip install --no-cache-dir -r requirements-desk.txt
 COPY crypto/ crypto/
+COPY desk/ desk/
 RUN useradd -m bot && mkdir -p /app/data && chown bot /app/data
 USER bot
 

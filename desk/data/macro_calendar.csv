@@ -1,0 +1,11 @@
+utc,event
+# Décisions de la Réserve fédérale (communiqué 14:00 heure de New York). Source : federalreserve.gov/monetarypolicy/fomccalendars.htm
+# Dates 2027 provisoires tant que la Fed ne les a pas confirmées. Ajoute ici d'autres événements (CPI, BCE...).
+2027-01-27T19:00:00,décision de la Fed
+2027-03-17T18:00:00,décision de la Fed
+2027-04-28T18:00:00,décision de la Fed
+2027-06-09T18:00:00,décision de la Fed
+2027-07-28T18:00:00,décision de la Fed
+2027-09-15T18:00:00,décision de la Fed
+2027-10-27T18:00:00,décision de la Fed
+2027-11-17T19:00:00,décision de la Fed

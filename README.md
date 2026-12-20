@@ -1,5 +1,23 @@
 # trading-bot
 
+## 🏦 Salle de marché à 4 agents (BTC, ETH, SOL, décisions toutes les heures)
+
+📰 Analyste actus, 🧠 Stratège, 🛡️ Superviseur, ⚡ Trader. Backtest 2021-2026 : +9,2 %/an, pire baisse -20 %
+(2024-2026, jamais vu pendant l'entraînement : +4,4 %/an, -17,5 %). Plateforme : OKX Europe.
+**Guide : [docs/GUIDE_SALLE_DE_MARCHE.md](docs/GUIDE_SALLE_DE_MARCHE.md)**. Rapport : [reports/desk/rapport.md](reports/desk/rapport.md).
+
+- `desk/agents/` : `news.py` (actus), `strategist.py` (décision), `supervisor.py` (risques, veto), `trader.py` (ordres)
+- `desk/room.py` : la salle (même code en backtest et en réel) ; `desk/broker.py` : paper, démo/réel OKX, rejeu
+- `desk/backtest.py` : backtest multi-actifs ; `desk/research/` : laboratoire « trading rapide »
+
+```
+pip install -r requirements-desk.txt
+python -m desk --once
+python -m desk.backtest
+```
+
+---
+
 Bot de trading trend following pour Interactive Brokers (IBKR), en Python.
 
 - `bot/data.py` : téléchargement des cours (Yahoo Finance)
